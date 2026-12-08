@@ -79,6 +79,9 @@ func run() error {
 		Height:             800,
 		MinWidth:           800,
 		MinHeight:          500,
+		MaxWidth:           maxWindowSide(),
+		MaxHeight:          maxWindowSide(),
+		WindowStartState:   startState(),
 		Frameless:          true,
 		BackgroundColour:   backgroundColour(),
 		AssetServer:        &assetserver.Options{Assets: assets},
@@ -120,6 +123,25 @@ func run() error {
 			ProgramName: "OpenTerminal",
 		},
 	})
+}
+
+// maxWindowSide: no Linux, com máximo 0 o Wails fixa o tamanho máximo da janela no monitor em que
+// ela é criada; com dois monitores (um deles em pé) a janela ficava presa na largura do menor e o
+// GNOME recusava maximizar no outro. Um máximo bem maior que qualquer monitor tira esse limite.
+func maxWindowSide() int {
+	if goruntime.GOOS == "linux" {
+		return 1 << 14
+	}
+	return 0
+}
+
+// startState: no Linux abre maximizado. No Wayland o app não escolhe o monitor; o GNOME abre a
+// janela no monitor onde está o mouse (o do dock, ao abrir pelo atalho).
+func startState() options.WindowStartState {
+	if goruntime.GOOS == "linux" {
+		return options.Maximised
+	}
+	return options.Normal
 }
 
 // backgroundColour: no Windows a janela é transparente para o Mica aparecer; no Linux não há
