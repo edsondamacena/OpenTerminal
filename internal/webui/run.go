@@ -24,10 +24,12 @@ const (
 	idleGrace  = 5 * time.Second
 )
 
-// Run abre o app no Chrome/Chromium. Devolve false sem fazer nada quando não há navegador
-// compatível (o main.go cai para a janela WebKitGTK) ou quando OPENTERMINAL_WEBKIT=1.
+// Run abre o app no Chrome/Chromium, só quando pedido com OPENTERMINAL_CHROME=1. Por padrão
+// devolve false e o main.go abre a janela própria (WebKitGTK): o modo Chrome dependia do
+// navegador instalado (no Chrome flatpak sem o portal de documentos ele nem abria) e no Wayland
+// a janela --app ignora --class, então o dock mostrava o ícone do Chrome.
 func Run(assets fs.FS, dataDir string) (bool, error) {
-	if os.Getenv("OPENTERMINAL_WEBKIT") == "1" {
+	if os.Getenv("OPENTERMINAL_CHROME") != "1" || os.Getenv("OPENTERMINAL_WEBKIT") == "1" {
 		return false, nil
 	}
 	browser, ok := FindBrowser(dataDir)

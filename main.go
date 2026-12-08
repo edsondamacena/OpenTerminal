@@ -46,8 +46,8 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	// No Linux a interface roda no Chrome/Chromium do sistema: o WebKitGTK do Wails desenha o
-	// terminal bem mais devagar. Sem navegador compatível, segue a janela do Wails.
+	// No Linux a interface abre na janela própria (WebKitGTK). O Chrome/Chromium do sistema só
+	// com OPENTERMINAL_CHROME=1.
 	dist, err := fs.Sub(assets, "frontend/dist")
 	if err != nil {
 		return err
@@ -115,6 +115,9 @@ func run() error {
 			// Aceleração por GPU sempre ligada: com OnDemand o WebKitGTK só usa a GPU quando a
 			// página pede composição e alterna de modo no meio do uso.
 			WebviewGpuPolicy: linux.WebviewGpuPolicyAlways,
+
+			// WM_CLASS/app_id igual ao StartupWMClass do .desktop: o dock mostra o ícone certo.
+			ProgramName: "OpenTerminal",
 		},
 	})
 }

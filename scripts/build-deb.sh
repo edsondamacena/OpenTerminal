@@ -31,7 +31,7 @@ StartupWMClass=OpenTerminal
 StartupNotify=true
 EOF
 
-# A interface abre no Chrome/Chromium do sistema; sem ele, cai na janela WebKitGTK.
+# A interface abre na janela própria (WebKitGTK); o Chrome só com OPENTERMINAL_CHROME=1.
 mkdir -p "$PKG/DEBIAN"
 cat > "$PKG/DEBIAN/control" <<EOF
 Package: openterminal
@@ -41,7 +41,6 @@ Priority: optional
 Architecture: amd64
 Maintainer: Edson Damacena <edsondamacenawk@gmail.com>
 Depends: libgtk-3-0 | libgtk-3-0t64, libwebkit2gtk-4.1-0
-Recommends: google-chrome-stable | chromium | chromium-browser
 Installed-Size: $(du -sk "$PKG/usr" | cut -f1)
 Description: Cliente SSH local-first com cofre criptografado
  Terminal SSH e local, SFTP, encaminhamento de portas e sync do cofre no Google Drive.
